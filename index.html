@@ -13,8 +13,8 @@
 <div class="hcard">
 <div class="nav">
 <a class="logo" href="#home"><svg width="44" height="44" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 36V14M20 14c-5-1-7-5-7-9 5 0 7 4 7 9zm0 0c5-1 7-5 7-9-5 0-7 4-7 9zm0 9c-5-1-7-5-7-9 5 0 7 4 7 9zm0 0c5-1 7-5 7-9-5 0-7 4-7 9z" fill="none" stroke="#C8962E" stroke-width="2.2" stroke-linecap="round"/></svg><span><b>KhetKosh</b><small>AGRICULTURAL RESIDUE MARKETPLACE</small></span></a>
-<nav class="menu" id="menu"><a href="#home">Home</a><a href="#market">Marketplace</a><a href="#how">How It Works</a><a href="#industry">For Industries</a><a href="#about">About Us</a><a href="#contact">Contact</a><div class="mob"><button class="btn gold" data-auth="login">Login / Register</button><a class="btn ghost" href="tel:+910000000000">📞 Call Us</a></div></nav>
-<div class="acts"><button class="btn white" data-auth="login">Login / Register</button><a class="btn dark" href="tel:+910000000000" data-toast="Demo number: replace with your real helpline.">📞 Call Us</a></div>
+<nav class="menu" id="menu"><a href="#home">Home</a><a href="#market">Marketplace</a><a href="#workspace" id="navDashLink" hidden>Dashboard</a><a href="#how">How It Works</a><a href="#industry">For Industries</a><a href="#about">About Us</a><a href="#contact">Contact</a><div class="mob"><button class="btn gold" id="authMobBtn" data-auth="login">Login / Register</button><a class="btn ghost" href="tel:+910000000000">📞 Call Us</a></div></nav>
+<div class="acts"><button class="btn white" id="authNavBtn" data-auth="login">Login / Register</button><a class="btn dark" href="tel:+910000000000" id="helplineBtn">📞 Call Us</a></div>
 <button class="hb" id="hb" aria-label="Open menu" aria-expanded="false">☰</button>
 </div>
 <figure class="himg">
@@ -32,10 +32,16 @@
 <div class="tag">FAIR PRICING · SMART COLLECTION · BETTER FARMER INCOME</div>
 </div></div>
 
+<section id="workspace" class="ws-sec" hidden aria-live="polite"><div class="wrap">
+<div class="ws-head"><div><h2 id="wsTitle">Your KhetKosh Workspace</h2><p class="sub" id="wsSub" style="margin-bottom:8px">Manage your live listings, orders, pickups, and payments.</p></div><div class="ws-acts"><button type="button" class="btn out" id="wsRefresh">↻ Refresh</button><button type="button" class="btn out" id="wsProfileBtn">Profile &amp; OTP</button><button type="button" class="btn dark" id="wsLogoutBtn">Logout</button></div></div>
+<div class="tabs" id="wsTabs"></div>
+<div id="wsBody"></div>
+</div></section>
+
 <section id="market"><div class="wrap">
 <h2>Residue marketplace</h2>
-<p class="sub">Demo listings with indicative prices only. They are estimates, not guaranteed market rates.</p>
-<div class="tabs"><button class="btn out on" id="tSell">Sell residue (Farmers)</button><button class="btn out" id="tBuy">Buy residue (Industries)</button></div>
+<p class="sub">Live verified and farmer-submitted agricultural residue listings with transparent pricing rules.</p>
+<div class="tabs"><button class="btn out on" id="tSell">Browse listings (Buy / Inspect)</button><button class="btn out" id="tBuy">Compare &amp; Collective Match</button></div>
 <div class="filters">
 <div><label for="q">Search residue</label><input id="q" placeholder="e.g. paddy"></div>
 <div><label for="fl">Location</label><select id="fl"><option value="">All locations</option></select></div>
@@ -57,12 +63,12 @@
 </div></div></section>
 
 <section><div class="wrap two">
-<div class="panel"><span class="demo">DEMO MODE – NO REAL AI</span><h2>Identify your residue</h2>
-<p class="sub">Upload a photo to see a sample result. No image is analysed or sent anywhere.</p>
+<div class="panel"><span class="demo">AI-ASSISTED · AGENT VERIFIED</span><h2>Identify your residue</h2>
+<p class="sub">Upload a photo for AI-assisted residue identification. Human/agent verification confirms final quality.</p>
 <label class="drop" for="file" id="drop"><span id="dt">📷 Tap to choose a residue photo</span><input type="file" id="file" accept="image/*" hidden></label>
-<div id="aiOut"></div></div>
+<div id="aiOut" aria-live="polite"></div></div>
 <div class="panel"><h2>Price estimator</h2>
-<p class="sub">Uses configurable demo rates. Final price depends on buyer offers and actual quality.</p>
+<p class="sub">Uses live backend pricing rules (transport, 4% commission, 3% handling). Final price depends on verified quality.</p>
 <div class="f"><label for="er">Residue</label><select id="er"></select></div>
 <div class="f"><label for="eq">Quantity</label><div style="display:flex;gap:8px"><input id="eq" type="number" min="0" value="10"><select id="eu" style="max-width:120px"><option value="1">tonnes</option><option value="0.001">kg</option></select></div></div>
 <div class="f"><label for="el">Location</label><select id="el"></select></div>
@@ -71,36 +77,37 @@
 </div></section>
 
 <section class="band" id="logistics"><div class="wrap two">
-<div><h2>Smart collection</h2><p class="sub">Farmers nearby are grouped at a collection centre, so one truck serves many farms. Illustrative journey:</p>
+<div><h2>Smart collection</h2><p class="sub">Farmers nearby are grouped at a collection centre, so one truck serves many farms. Live order &amp; pickup journey:</p>
 <div class="trk" id="trk"></div><p id="trkMsg" style="font-family:system-ui"></p>
-<button class="btn gold" id="adv">Advance order status</button> <button class="btn ghost" id="sched">Schedule pickup</button></div>
-<div class="pass" id="passCard"><div class="demo">DEMO PASS</div><h3>KhetKosh Farmer Pass</h3><dl><dt>Name</dt><dd>Demo Farmer</dd><dt>Reg. No.</dt><dd>KK-DEMO-0001</dd><dt>Village</dt><dd>Sample Village, MH</dd><dt>Status</dt><dd>Registered (demo)</dd></dl><div class="qr" aria-label="QR placeholder"></div><button class="btn gold" id="viewPass" style="margin-top:6px">View Farmer Pass</button></div>
+<button class="btn gold" id="adv">Track active orders</button> <button class="btn ghost" id="sched">Schedule pickup</button></div>
+<div class="pass" id="passCard"><div class="demo" id="passBadge">FARMER PASS</div><h3>KhetKosh Farmer Pass</h3><dl><dt>Name</dt><dd id="passName">Sign in to load</dd><dt>Reg. No.</dt><dd id="passReg">KK-PASS</dd><dt>Village</dt><dd id="passVillage">—</dd><dt>Status</dt><dd id="passStatus">Register or lookup</dd></dl><div class="qr" id="passQrBox" aria-label="Farmer Pass QR code"></div><button class="btn gold" id="viewPass" style="margin-top:6px">View / Lookup Farmer Pass</button></div>
 </div></section>
 
 <section><div class="wrap two">
 <div><h2>Technology that reaches every farmer.</h2><p class="sub">No smartphone? No constant internet? You can still use KhetKosh.</p>
-<div class="panel" style="margin-bottom:12px"><h3>📞 Missed call / IVR</h3><p style="margin:0">Give a missed call, get an automated callback, pick your language and use keypad options. <b>Automated, no human on the line.</b></p></div>
-<div class="panel" style="margin-bottom:12px"><h3>🧑‍💼 Village-level agents</h3><p style="margin:0"><b>A real person</b> helps you register, record residue, arrange collection and track payments.</p></div>
-<div class="panel"><h3>🤝 FPOs and cooperatives</h3><p style="margin:0">Group registration, collective selling and combined collection.</p></div></div>
-<div><div class="phone"><span class="demo">SIMULATION – NO REAL CALLS</span><div class="lang" id="lang"><button class="on" data-l="en">English</button><button data-l="hi">हिन्दी</button><button data-l="mr">मराठी</button></div><div class="scr" id="scr"></div>
+<div class="panel" style="margin-bottom:12px"><h3>📞 Missed call / AI Voice Agent</h3><p style="margin:0">Give a missed call or receive an automated Hindi/English/Marathi call. Speak your residue type and quantity—our backend creates a draft listing pending verification.</p></div>
+<div class="panel" style="margin-bottom:12px"><h3>🧑‍💼 Village-level agents</h3><p style="margin:0"><b>A real person</b> helps you register offline, issue your Farmer Pass, verify residue quality, and coordinate collection.</p></div>
+<div class="panel"><h3>🤝 FPOs and cooperatives</h3><p style="margin:0">Group registration, collective selling and combined collection to lower transport costs.</p></div></div>
+<div><div class="phone"><span class="demo" id="telStatusBadge">VOICE AI &amp; IVR CONSOLE</span><div class="lang" id="lang"><button class="on" data-l="en">English</button><button data-l="hi">हिन्दी</button><button data-l="mr">मराठी</button></div><div class="scr" id="scr"></div>
+<div class="voice-input-row"><input id="voiceUtterance" type="text" placeholder="Type or speak e.g. '2 tonnes paddy straw'"><button type="button" class="btn gold" id="voiceSendBtn" style="min-height:44px;padding:0 14px">Send</button></div>
 <div class="keys" id="keys"></div></div></div>
 </div></section>
 
 <section style="background:var(--beige)" id="industry"><div class="wrap two">
-<div><h2 style="color:var(--forest)">For industries</h2><p class="sub" style="color:#4a4f45">Browse verified-style listings, compare quality, post requirements and track orders.</p>
+<div><h2 style="color:var(--forest)">For industries</h2><p class="sub" style="color:#4a4f45">Browse verified listings, match collective farmer lots, post requirements and track orders.</p>
 <button class="btn dark" id="req">Post a purchase requirement</button> <a class="btn out" href="#market">Browse residue</a></div>
-<div class="panel"><h3>Buyer dashboard preview <span class="demo">DEMO</span></h3>
-<div class="row"><span>Open requirements</span><b>3</b></div><div class="row"><span>Orders in transit</span><b>2</b></div><div class="row"><span>Compared listings</span><b id="cmpN">0</b></div><div class="row"><span>Order #D-1042</span><span class="chip c2">Processing</span></div><div class="row"><span>Order #D-1038</span><span class="chip c3">Paid</span></div></div>
+<div class="panel"><h3>Live marketplace snapshot</h3>
+<div class="row"><span>Open requirements</span><b id="prevOpenReq">0</b></div><div class="row"><span>Orders in transit</span><b id="prevInTransit">0</b></div><div class="row"><span>Compared listings</span><b id="cmpN">0</b></div><div id="prevRecentOrders"></div></div>
 </div></section>
 
 <section><div class="wrap two">
-<div><h2>Transparent pricing</h2><p class="sub">Every charge is visible. Example for 20 tonnes of paddy straw (demo figures).</p>
-<div class="row"><span>Industry purchase price</span><b>₹ 70,000</b></div><div class="row"><span>Transportation</span><span>− ₹ 8,000</span></div><div class="row"><span>Service commission (4%)</span><span>− ₹ 2,800</span></div><div class="row"><span>Other costs (handling)</span><span>− ₹ 1,200</span></div><div class="row t"><span>Farmer payment</span><span>₹ 58,000</span></div></div>
-<div class="panel"><h3>Payment status</h3><div class="row"><span>Batch A – awaiting pickup</span><span class="chip c1">Pending</span></div><div class="row"><span>Batch B – quality check</span><span class="chip c2">Processing</span></div><div class="row"><span>Batch C – delivered</span><span class="chip c3">Paid</span></div><p style="font:.85rem system-ui;color:var(--muted)">No payment gateway is connected in this prototype.</p></div>
+<div><h2>Transparent pricing</h2><p class="sub">Every charge is visible. Breakdown for your latest estimate or order:</p>
+<div id="livePricingRows"><div class="row"><span>Industry purchase price</span><b>₹ 36,000</b></div><div class="row"><span>Transportation</span><span>− ₹ 3,360</span></div><div class="row"><span>Service commission (4%)</span><span>− ₹ 1,440</span></div><div class="row"><span>Handling charges (3%)</span><span>− ₹ 1,080</span></div><div class="row t"><span>Farmer payment</span><span>₹ 30,120</span></div></div></div>
+<div class="panel"><h3>Payment status</h3><div id="livePaymentRows"><div class="row"><span>Sign in to view live order transactions</span><span class="chip c1">Escrow</span></div></div><p id="gatewayStatusMsg" style="font:.85rem system-ui;color:var(--muted)">Transaction statuses update only upon verified payment confirmation.</p></div>
 </div></section>
 
-<section class="band" id="about"><div class="wrap"><h2>Environmental impact</h2><p class="sub">Reusing residue reduces open-field burning and supports a circular farm economy. <b>All numbers below are demo placeholders, not verified data.</b></p>
-<div class="stats"><div><b data-n="12400">0</b>tonnes collected (demo)</div><div><b data-n="3200">0</b>farmers connected (demo)</div><div><b data-n="85">0</b>industrial buyers (demo)</div><div><b data-n="940">0</b>orders completed (demo)</div></div></div></section>
+<section class="band" id="about"><div class="wrap"><h2>Environmental impact</h2><p class="sub">Reusing residue reduces open-field burning and supports a circular farm economy. Live platform totals:</p>
+<div class="stats"><div><b data-n="0" id="statTonnes">0</b>tonnes listed</div><div><b data-n="0" id="statFarmers">0</b>farmers connected</div><div><b data-n="0" id="statBuyers">0</b>industrial buyers</div><div><b data-n="0" id="statOrders">0</b>orders completed</div></div></div></section>
 
 <section><div class="wrap two"><div><h2>Farmer stories <span class="demo">ILLUSTRATIVE</span></h2>
 <div class="panel" style="margin-bottom:12px">“I sold straw I used to burn, and the pickup came to my village centre.”<br><small style="color:var(--muted)">Sample farmer, illustrative testimonial</small></div>
@@ -115,10 +122,10 @@
 <details><summary>How can industries purchase residue?</summary><p>Browse listings or post a requirement, then place a purchase request.</p></details></div></div></section>
 
 <footer id="contact"><div class="wrap fg">
-<div><b style="color:#fff;font-size:1.3rem">🌾 KhetKosh</b><p>An agricultural residue marketplace prototype connecting farmers and industries.</p></div>
-<div><h4>Quick links</h4><a href="#market">Marketplace</a><a href="#how">How it works</a><a href="#industry">For industries</a></div>
-<div><h4>Support</h4><a href="#" data-toast="Farmer support: placeholder.">Farmer support</a><a href="#" data-toast="Industry support: placeholder.">Industry support</a><span>Phone: +91 00000 00000<br>Email: hello@example.com</span></div>
-<div><h4>Follow</h4><a href="#" data-toast="Social link placeholder.">Facebook</a><a href="#" data-toast="Social link placeholder.">YouTube</a><a href="#" data-toast="Social link placeholder.">WhatsApp</a><a href="#" data-toast="Privacy Policy: placeholder.">Privacy Policy</a><a href="#" data-toast="Terms: placeholder.">Terms and Conditions</a></div>
+<div><b style="color:#fff;font-size:1.3rem">🌾 KhetKosh</b><p>An AI-powered agricultural residue management and marketplace connecting farmers, village agents, and industries.</p></div>
+<div><h4>Quick links</h4><a href="#market">Marketplace</a><a href="#how">How it works</a><a href="#industry">For industries</a><a href="#workspace">Workspace</a></div>
+<div><h4>Support</h4><a href="#logistics">Farmer Pass &amp; Support</a><a href="#industry">Industry Desk</a><span id="footerHelpline">Helpline: +91 00000 00000<br>Email: support@khetkosh.in</span></div>
+<div><h4>Platform</h4><a href="/docs" target="_blank" rel="noopener">API Docs (Swagger)</a><a href="#about">Impact Metrics</a><a href="#how">How Collective Selling Works</a></div>
 </div></footer>
 
 <div class="mo" id="mo"><div class="md" role="dialog" aria-modal="true"><button class="x" id="mx" aria-label="Close">×</button><div id="mb"></div></div></div>
