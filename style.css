@@ -377,3 +377,31 @@ details summary{padding:6px 0}
   .himg svg,.himg img{animation:none}
   .hpanel>*{animation:none}
 }
+
+/* ---------- 14. Integrated Workspace & Live Backend UI Utilities ---------- */
+.ws-sec{background:var(--beige);border-bottom:2px solid var(--line);padding:48px 0}
+[data-theme="dark"] .ws-sec{background:#1c251e}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .ws-sec{background:#1c251e}}
+.ws-head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.ws-acts{display:flex;gap:8px;flex-wrap:wrap}
+.kpi-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr));margin-bottom:20px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.kpi small{display:block;font:600 .8rem system-ui,sans-serif;color:var(--muted)}
+.kpi b{font-size:1.65rem;color:var(--forest);display:block;margin-top:4px}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .kpi b{color:var(--gold)}}
+.tbl{width:100%;border-collapse:collapse;font:.9rem system-ui,sans-serif;display:table}
+.tbl th,.tbl td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{font-weight:700;color:var(--muted);font-size:.8rem;text-transform:uppercase;letter-spacing:.03em}
+.table-wrap{width:100%;overflow-x:auto}
+.qr img{width:100%;height:100%;object-fit:contain;display:block;border-radius:4px}
+.voice-input-row{display:flex;gap:8px;margin-top:10px}
+.voice-input-row input{min-height:44px;font-size:.95rem;background:#1d2b1f;color:#fff;border-color:#3a5640}
+.md.md-wide{max-width:680px}
+.btn-sm{min-height:36px;padding:0 12px;font-size:.85rem;border-radius:9px}
+.badge-info{display:inline-block;padding:2px 8px;border-radius:8px;font:600 .78rem system-ui;background:var(--bg);border:1px solid var(--line)}
+.ok-banner{padding:12px 14px;border-radius:12px;background:#3F704722;border:1px solid var(--green);color:var(--forest);font:600 .9rem system-ui;margin-bottom:12px}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .ok-banner{color:#d8f0dc}}
+:root[data-theme="dark"] .ok-banner{color:#d8f0dc}
+.loading{opacity:.65;pointer-events:none}
+.card .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.visually-hidden{position:absolute;clip-path:inset(50%);overflow:hidden;width:1px;height:1px;margin:-1px;padding:0;border:0;white-space:nowrap}
